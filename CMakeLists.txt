@@ -32,6 +32,7 @@ add_test(NAME bytes_api COMMAND test_bytes_api)
 add_executable(test_vectors tests/test_vectors.c)
 target_link_libraries(test_vectors PRIVATE ascon)
 add_test(NAME vectors COMMAND test_vectors)
+set_tests_properties(vectors PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
 add_executable(test_fuzz_harness tests/test_fuzz_harness.c)
 target_link_libraries(test_fuzz_harness PRIVATE ascon)
